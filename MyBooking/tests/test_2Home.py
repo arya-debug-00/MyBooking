@@ -24,6 +24,12 @@ def test_email_navigation(logged_in_page):
 
     page.wait_for_timeout(15000)
 
+    assert home_page.create_email_list_button.is_visible(), (
+        "Email page did not open"
+    )
+
+    print("Email page verified")
+
     home_page.create_email_list(
     data[0]["Title"],
     data[0]["Email"]

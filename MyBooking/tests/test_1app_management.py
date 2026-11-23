@@ -69,20 +69,24 @@ def test_edit_edi_filter(logged_in_page):
 
     page.wait_for_timeout(5000)
 
-    print(
-        "Old note records:",
-        page.locator(
-            "div.filterList",
-            has_text=create_input["note"]
-        ).count()
+    old_count = page.locator(
+        "div.filterList",
+        has_text=create_input["note"]
+    ).count()
+
+    new_count = page.locator(
+        "div.filterList",
+        has_text=edit_input["note"]
+    ).count()
+
+    print("Old note records:", old_count)
+    print("New note records:", new_count)
+
+    assert new_count > 0, (
+        f"Edited note not found: "
+        f"{edit_input['note']}"
     )
 
-    print(
-        "New note records:",
-        page.locator(
-            "div.filterList",
-            has_text=edit_input["note"]
-        ).count()
-    )
+    print("EDI Filter Edit Verified")
 
     page.wait_for_timeout(10000)

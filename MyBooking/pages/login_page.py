@@ -16,15 +16,24 @@ class LoginPage:
         self.login_button = page.get_by_role("button", name="Login", exact=True)
         # OTP Verify button
         self.verify_button = page.get_by_role("button", name="Verify", exact=True)
-        # Menu & logout
-        #self.menu_icon = page.get_by_test_id("MenuOutlinedIcon")
-        #self.personIcon = page.get_by_test_id("PersonIcon")
-        #self.logout = page.get_by_text("Logout")
-        # Consignment locators
-    
-    def navigate(self):
-        self.page.goto("https://internal.qa.bring.services/mybooking/user-login")
+        
+    # def navigate(self):
+    #     self.page.goto(
+    #         "https://internal.qa.bring.services/mybooking/user-login"
+    #     )
 
+    def navigate(self):
+
+        print(
+            "URL:",
+            "https://internal.qa.bring.services/mybooking/user-login"
+        )
+
+        self.page.goto(
+            "https://internal.qa.bring.services/mybooking/user-login",
+            wait_until="domcontentloaded",
+            timeout=100000
+        )
     def login(self, username, password):
         self.username_input.fill(username)
         print('Username entered')

@@ -109,8 +109,20 @@ class ApplicationManagementPage:
 
         self.page.wait_for_timeout(5000)
 
+        saved_count = self.page.locator(
+            "div.filterList",
+            has_text=str(test_input["note"])
+        ).count()
+
         print(
             "Saved record found:",
-            self.page.locator("div.filterList", has_text=str(test_input["note"])).count()
+            saved_count
         )
+
+        assert saved_count > 0, (
+            f"EDI Filter not created: "
+            f"{test_input['note']}"
+        )
+
+        print("EDI Filter Create Verified")
             

@@ -78,6 +78,14 @@ class HomePage:
 
         self.page.wait_for_timeout(5000)
 
+        print("===== PAGE TEXT AFTER CREATE =====")
+
+        print(
+            self.page.locator(
+                "body"
+            ).inner_text()
+        )
+
     def send_email(self, email_list, content):
 
         # Select Email List
@@ -110,3 +118,7 @@ class HomePage:
         self.send_button.click()
 
         print("Send button clicked")
+
+        self.page.wait_for_timeout(3000)
+
+        print("Email Send Action Completed")

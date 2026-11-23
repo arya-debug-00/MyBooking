@@ -66,6 +66,13 @@ class OverviewTodayPage:
             "FDX",
             exact=True
         )
+
+        # Created Order Header
+        self.created_order_header = page.locator(
+            "label.text-white"
+        ).first
+
+
     def create_register(self, customer_number):
 
         if "overview-today/register" not in self.page.url:
@@ -145,19 +152,26 @@ class OverviewTodayPage:
 
             checkboxes.nth(2).check()
 
-            print(
-                "STK checked:",
-                checkboxes.nth(2).is_checked()
-            )
+            is_checked = checkboxes.nth(2).is_checked()
+
+            print("STK checked:", is_checked)
+
+            assert is_checked, "STK checkbox not selected"
+
+            print("STK selection verified")
 
         elif order_type.upper() == "FDX":
 
             checkboxes.nth(3).check()
 
-            print(
-                "FDX checked:",
-                checkboxes.nth(3).is_checked()
-            )
+            is_checked = checkboxes.nth(3).is_checked()
+
+            print("FDX checked:", is_checked)
+
+            assert is_checked, "FDX checkbox not selected"
+
+            print("FDX selection verified")
+
 
     def create_order(self):
 
@@ -167,6 +181,18 @@ class OverviewTodayPage:
 
         self.page.wait_for_timeout(5000)
 
-        print("Current URL:", self.page.url)
+        order_header = self.created_order_header.inner_text()
 
-        print(self.page.locator("body").inner_text())
+        print("Created Order Number:", order_header)
+
+        assert self.created_order_header.count() > 0, (
+            "Order was not created"
+        )
+
+        assert ">>" in order_header, (
+            "Order Header not generated"
+        )
+
+        print(
+            f"FDX Order Creation Verified - {order_header}"
+        )

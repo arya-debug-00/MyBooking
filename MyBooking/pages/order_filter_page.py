@@ -67,9 +67,17 @@ class OrderFilterPage:
 
     def filter_order(self, data):
 
-        self.overview_today_icon.click()
+        # self.overview_today_icon.click()
 
-        print("Overview Today clicked")
+        # print("Overview Today clicked")
+
+        # self.page.wait_for_timeout(5000)
+
+        self.page.goto(
+            "https://internal.qa.bring.services/mybooking/overview-today/"
+        )
+
+        print("Overview Today opened")
 
         self.page.wait_for_timeout(5000)
 
@@ -172,3 +180,69 @@ class OrderFilterPage:
         print("Filter button clicked")
 
         self.page.wait_for_timeout(5000)
+
+        filtered_order = self.page.get_by_text(
+            str(data["OrderNumber"]),
+            exact=False
+        ).count()
+
+        print(
+            "Filtered Order Found:",
+            filtered_order
+        )
+
+        assert filtered_order > 0, (
+            f"Order not found after filter: "
+            f"{data['OrderNumber']}"
+        )
+
+        print("Order Filter Verified")
+
+        self.clear_filter_fields()
+
+        print("All fields cleared")
+
+        self.page.wait_for_timeout(2000)
+
+
+    def clear_filter_fields(self):
+
+        self.order_number_input.clear()
+
+        self.pickup_customer_name_input.clear()
+
+        self.customer_number_input.clear()
+
+        self.customer_name_input.clear()
+
+        self.address_input.clear()
+
+        self.postal_code_from_input.clear()
+
+        self.inputs.nth(10).clear()   # Contact Name
+
+        self.inputs.nth(11).clear()   # Telephone
+
+        self.inputs.nth(12).clear()   # Email
+
+        print("All filter fields cleared")
+
+    def clear_filter_fields(self):
+
+        self.order_number_input.clear()
+
+        self.pickup_customer_name_input.clear()
+
+        self.customer_number_input.clear()
+
+        self.customer_name_input.clear()
+
+        self.address_input.clear()
+
+        self.postal_code_from_input.clear()
+
+        self.inputs.nth(10).clear()   # Contact Name
+
+        self.inputs.nth(11).clear()   # Telephone
+
+        self.inputs.nth(12).clear()   # Email
