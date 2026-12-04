@@ -25,3 +25,4 @@ def test_styckegods(logged_in_page):
     overview_page.select_order_type("STK")
 
     overview_page.create_order()
+    overview_page.delete_order()

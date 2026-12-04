@@ -25,3 +25,5 @@ def test_fdx(logged_in_page):
     overview_page.select_order_type(register_data[1]["OrderType"])
 
     overview_page.create_order()
+    #overview_page.reject_order()
+    overview_page.delete_order()
