@@ -7,13 +7,15 @@ order_filter_data = get_test_data(
     sheet_name="OrderFilter"
 )
 
+filter_data = order_filter_data[0]
+
 
 def test_order_filter(logged_in_page):
 
-    page = logged_in_page
-
-    order_filter_page = OrderFilterPage(page)
+    order_filter_page = OrderFilterPage(
+        logged_in_page
+    )
 
     order_filter_page.filter_order(
-        order_filter_data[0]
+        filter_data
     )

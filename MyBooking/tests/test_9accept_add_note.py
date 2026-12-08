@@ -1,27 +1,31 @@
 from pages.overview_today_page import OverviewTodayPage
 from utils.data_loader import get_test_data
 
+
 register_data = get_test_data(
     "data/login_data.xlsx",
     sheet_name="RegisterOrder"
 )
 
+order_data = register_data[1]
+
+
 def test_accept_add_note(logged_in_page):
 
-    page = logged_in_page
-
-    overview_page = OverviewTodayPage(page)
+    overview_page = OverviewTodayPage(
+        logged_in_page
+    )
 
     overview_page.create_register(
-        register_data[1]["CustomerNumber"]
+        order_data["CustomerNumber"]
     )
 
     overview_page.fill_register_order(
-        register_data[1]
+        order_data
     )
 
     overview_page.select_order_type(
-        register_data[1]["OrderType"]
+        order_data["OrderType"]
     )
 
     overview_page.create_order()
