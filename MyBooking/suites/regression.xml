@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<suite name="MyBooking Regression Suite">
+
+    <test file="test_01app_management.py"/>
+
+    <test file="test_02Home.py"/>
+
+    <test file="test_03fdx.py"/>
+
+    <test file="test_04reject_order.py"/>
+
+    <test file="test_05accept_order.py"/>
+
+    <test file="test_06modify_order.py"/>
+
+    <test file="test_07accept_open_document.py"/>
+
+    <test file="test_08view_document.py"/>
+
+    <test file="test_09accept_add_note.py"/>
+
+    <test file="test_10styckegods.py"/>
+
+    <test file="test_11order_filter.py"/>
+
+    <test file="test_12update_column.py"/>
+
+</suite>

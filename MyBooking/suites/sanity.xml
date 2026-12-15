@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<suite name="MyBooking Sanity Suite">
+
+    <test file="test_01app_management.py"/>
+
+    <test file="test_02Home.py"/>
+
+    <test file="test_05accept_order.py"/>
+
+    <test file="test_06modify_order.py"/>
+
+</suite>
