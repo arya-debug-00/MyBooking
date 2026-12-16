@@ -64,6 +64,28 @@ class UpdateColumnPage:
             exact=False
         )
 
+        # Hidden Driver List
+        self.hidden_driver_list_columns = page.locator(
+            "div.orderListGrid"
+        ).nth(3)
+
+        # Hidden Order List
+        self.hidden_order_list_columns = page.locator(
+            "div.orderListGrid"
+        ).nth(1)
+
+        # Left Button
+        self.left_button = page.get_by_role(
+            "button",
+            name="Left"
+        ).nth(1)
+
+        # Order Left Button
+        self.order_left_button = page.get_by_role(
+            "button",
+            name="Left"
+        ).first
+
     def update_driver_columns(self):
 
         self.page.goto(
@@ -244,3 +266,104 @@ class UpdateColumnPage:
             )
 
         print("Order List Columns verified")
+
+    def restore_columns(self):
+
+        self.page.goto(
+            "https://internal.qa.bring.services/mybooking/overview-dispatch/"
+        )
+
+        print("Restore Columns opened")
+
+        self.page.wait_for_timeout(5000)
+
+        # Order List Columns
+
+        order_columns = [
+            "Unit ID",
+            "Unit Type",
+            "Debet Lines",
+            "PU. Name",
+            "PU. Address",
+            "PU. PO code",
+            "PU. City",
+            "Date",
+            "Cust. Nbr (Parcels)",
+            "Cust. Nbr (Express)",
+            "Cust. Code",
+            "DEL. Name",
+            "DEL. Address",
+            "DEL. Po code",
+            "DEL. City",
+            "Subcontr.",
+            "Nbr PAL",
+            "Nbr HPA",
+            "Nbr QPA",
+            "Lm",
+            "Highest Pallet",
+            "Long Goods",
+            "M3",
+            "PL",
+            "Shipm. ID/CMR",
+            "ADR 1",
+            "ADR 2",
+            "ADR 3",
+            "ADR 4",
+            "Cust. Ref.",
+            "Nbr POS",
+            "Attachment",
+            "Info. Order",
+            "Info. Loc.",
+            "Dispatch Instr.",
+            "Driver Instr.",
+            "Price 1",
+            "Price 2",
+            "Weight",
+            "Nbr PCS",
+            "Phone",
+            "Email",
+            "Alystra Order Nbr",
+            "Start Time",
+            "End Time"
+        ]
+
+        for column in order_columns:
+
+            self.hidden_order_list_columns.get_by_text(
+                column,
+                exact=False
+            ).click()
+
+            self.order_left_button.click()
+
+            self.page.wait_for_timeout(300)
+
+        # Driver List Columns
+
+        driver_columns = [
+            "Cap. (Kg)",
+            "LM Unit nbr.",
+            "Local Unit ID",
+            "Cap. (m3)",
+            "Unit Type",
+            "Unit Name",
+            "Mob. Nbr.",
+            "Subcontr."
+        ]
+
+        for column in driver_columns:
+
+            self.hidden_driver_list_columns.get_by_text(
+                column,
+                exact=False
+            ).click()
+
+            self.left_button.click()
+
+            self.page.wait_for_timeout(300)
+
+        self.modify_button.click()
+
+        self.page.wait_for_timeout(3000)
+
+        print("Columns Restored Successfully")
